@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { authClient, API } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth-client";
 
 export default function Account() {
   const router = useRouter();
@@ -12,11 +12,11 @@ export default function Account() {
   useEffect(() => {
     if (!isPending && !session) router.replace("/sign-in");
     if (!session) return;
-    fetch(`${API}/api/basket`, { credentials: "include" }).then((r) => (r.ok ? r.json() : [])).then(setBasket).catch(() => {});
-    fetch(`${API}/api/flavours`).then((r) => r.json()).then((l) => setNames(Object.fromEntries(l.map((x) => [x.id, x.name])))).catch(() => {});
+    fetch("/api/basket", { credentials: "include" }).then((r) => (r.ok ? r.json() : [])).then(setBasket).catch(() => {});
+    fetch("/api/flavours").then((r) => r.json()).then((l) => setNames(Object.fromEntries(l.map((x) => [x.id, x.name])))).catch(() => {});
   }, [session, isPending, router]);
   if (!session) return null;
-  const remove = (id) => fetch(`${API}/api/basket/${id}`, { method: "DELETE", credentials: "include" }).then((r) => r.json()).then(setBasket);
+  const remove = (id) => fetch(`/api/basket/${id}`, { method: "DELETE", credentials: "include" }).then((r) => r.json()).then(setBasket);
   return (
     <div className="card">
       <h1>Your basket</h1>

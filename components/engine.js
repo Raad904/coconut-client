@@ -41,7 +41,7 @@ const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], t))).join(",")})`; };
 const lerpArr = (arr, v) => { const i = Math.min(Math.floor(v), arr.length - 1), j = Math.min(i + 1, arr.length - 1); return lerp(arr[i], arr[j], v - i); };
 
-export function startKalapa({ apiUrl, onAdd, onMenu }) {
+export function startKalapa({ onAdd, onMenu }) {
   const $ = (id) => document.getElementById(id);
   const el = Object.fromEntries(["bg", "heroImg", "heroCv", "storyVid", "story", "dissA", "dissB", "glow", "orbitBack", "gl", "orbit", "chunks", "car", "storyUI", "nav", "hint", "oT", "oS", "cT", "cS", "cN", "cD", "cR", "prev", "next", "add", "menu", "storyText"].map((k) => [k, $(k)]));
   const callouts = [...document.querySelectorAll("[data-co]")];
@@ -54,7 +54,7 @@ export function startKalapa({ apiUrl, onAdd, onMenu }) {
   let lastStep = 0, queued = 0, queuedAt = 0, gestureOpen = false, lastWheel = 0, peak = 0, lastDir = 1, curFlav = 0;
   let heroRect = { x0: 0, y0: 0, fw: 1, fh: 1 }, storyStarted = false;
 
-  fetch(`${apiUrl}/api/flavours`).then((r) => r.json()).then((d) => { if (Array.isArray(d) && d.length === 6) F = d; }).catch(() => {});
+  fetch("/api/flavours").then((r) => r.json()).then((d) => { if (Array.isArray(d) && d.length === 6) F = d; }).catch(() => {});
   el.heroImg.src = px(A.poster, 1920);
   chunks.forEach((c, i) => { const [x, y, w, h] = CROPS[i]; c.dataset.r = h / w; c.style.backgroundImage = `url(${px(A.chunks, 2048)})`; });
 

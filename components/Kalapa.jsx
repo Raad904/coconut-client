@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { startKalapa } from "./engine";
-import { authClient, API } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth-client";
 
 const CALL = ["Pandan-scented", "No preservatives", "Fresh coconut milk", "Free-range eggs", "Four ingredients"];
 const Chev = ({ d }) => <svg viewBox="0 0 16 16"><path d={d} /></svg>;
@@ -11,12 +11,11 @@ export default function Kalapa() {
   const router = useRouter();
   useEffect(() => {
     return startKalapa({
-      apiUrl: API,
       onMenu: () => router.push("/account"),
       onAdd: async (flavourId) => {
         const s = await authClient.getSession();
         if (!s?.data) return router.push("/sign-in");
-        await fetch(`${API}/api/basket`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ flavourId, qty: 1 }) });
+        await fetch("/api/basket", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ flavourId, qty: 1 }) });
         router.push("/account");
       },
     });
