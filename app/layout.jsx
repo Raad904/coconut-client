@@ -5,7 +5,7 @@ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: "500", variable: 
 const script = Parisienne({ subsets: ["latin"], weight: "400", variable: "--f-script", display: "swap" });
 const sans = Figtree({ subsets: ["latin"], weight: ["500", "600"], variable: "--f-sans", display: "swap" });
 
-export const metadata = { title: "KALAPA Coconut Kaya", description: "Artisanal coconut jam, stirred for four slow hours." };
+export const metadata = { title: "Made By Raad", description: "Artisanal coconut jam, stirred for four slow hours." };
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }) {
